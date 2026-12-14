@@ -228,7 +228,11 @@ Test everything:
 - [ ] Protected routes redirect to login
 - [ ] No console errors
 
-**Test in incognito mode** to avoid cached data issues.
+### Check the first visit on the URL you'll share
+
+Open the deployed home page and a protected route directly in a fresh private window. Check that the home page loads and that the protected route sends you to login. Then sign in with a test account and reopen the protected URL. This catches a common mistake: testing only after your usual browser has already signed in.
+
+If you already have a private window open, close all private windows before starting this check. You can also open a [fresh browser in a browser tab](https://cloudbrowser.tv/browser-in-browser) to check a public deployment from a separate Chrome profile.
 
 ## Your Live URLs
 
@@ -236,7 +240,7 @@ Firebase gives you two URLs:
 - `https://your-project.web.app`
 - `https://your-project.firebaseapp.com`
 
-Both work identically. Use the `.web.app` one (it's newer and nicer).
+Both [serve the same deployed content](https://firebase.google.com/docs/hosting). Their hostnames are different origins, so browser storage such as `localStorage` is separate. Pick the URL you'll share and test sign-in and a direct page visit on that exact hostname.
 
 ## Environment Variables
 
